@@ -3,7 +3,7 @@ import { skillGroups } from "../data/skills.js";
 import { useReveal } from "../hooks/useReveal.js";
 
 export default function TechStack() {
-  const [openGroup, setOpenGroup] = useState(skillGroups[0].id);
+  const [openGroup, setOpenGroup] = useState(null);
   const reveal = useReveal();
 
   return (

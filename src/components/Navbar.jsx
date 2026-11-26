@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const links = [
-  ["home", "Home"], ["about", "About"], ["skills", "Skills"],
+  ["home", "Home"], ["about", "About"], ["education", "Education"], ["skills", "Skills"],
   ["vaididea", "Vaididea"], ["projects", "Projects"],
   ["learning", "Learning"], ["contact", "Contact"],
 ];

@@ -10,9 +10,12 @@ export default function Hero() {
   return (
     <section className={`hero section-shell ${reveal.className}`} id="home" ref={reveal.ref}>
       <div className="hero-copy">
-        <a className="hero-project-badge" href="https://vaididea.in" target="_blank" rel="noopener noreferrer">
+        <div className="hero-badges">
+          <a className="hero-project-badge" href="https://vaididea.in" target="_blank" rel="noopener noreferrer">
           <span className="status-dot" aria-hidden="true" />Currently building Vaididea <span aria-hidden="true">↗</span>
-        </a>
+          </a>
+          <span className="availability-badge"><span className="availability-dot" aria-hidden="true" />Open to Internships <strong>Summer 2027</strong></span>
+        </div>
         <h1><span>Building healthcare tech.</span><span className="hero-gradient-text">Learning backend &amp; Android.</span></h1>
         <TypingText />
         <p className="hero-text">B.Tech student at IIIT Sonepat. I work with Java, Spring Boot, Android and Python, and I share my projects and progress on GitHub.</p>

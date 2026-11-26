@@ -3,6 +3,7 @@ import About from "./components/About.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import Contact from "./components/Contact.jsx";
 import CurrentFocus from "./components/CurrentFocus.jsx";
+import Education from "./components/Education.jsx";
 import Footer from "./components/Footer.jsx";
 import Hero from "./components/Hero.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -51,6 +52,7 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <About />
+        <Education />
         <TechStack />
         <VaidideaStrip />
         <Projects />

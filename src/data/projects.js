@@ -1,5 +1,31 @@
 export const projects = [
   {
+    id: "campusfix",
+    title: "CampusFix",
+    image: "campusfixApp.jpg",
+    imageAlt: "CampusFix mobile app screenshot",
+    gallery: [
+      { src: "campusfixWeb.jpg", alt: "CampusFix web admin portal" },
+      { src: "campusfixApp.jpg", alt: "CampusFix mobile app" },
+    ],
+    category: "FULL-STACK",
+    tags: ["Flutter", "React", "PHP", "MySQL", "Docker", "JWT"],
+    shortDesc: "A QR-enabled campus maintenance platform for reporting, assigning, and tracking facility issues across student, technician, and admin workflows.",
+    fullDesc: "CampusFix is a full-stack campus issue reporting and resolution platform. Students can scan facility QR codes to report issues with photo evidence and track progress. Staff manage field tasks and submit resolution proof, while administrators route tickets and monitor operations. The workflow supports duplicate checks, a SUBMITTED-to-CLOSED ticket lifecycle, and student feedback before closure.",
+    role: "",
+    status: "Full-stack project",
+    demoCredentials: [
+      { label: "Admin", email: "admin@campusfix.com", password: "Admin@123" },
+      { label: "Staff / Technician", email: "staff@campusfix.com", password: "Staff@123" },
+    ],
+    filters: ["web", "flutter"],
+    links: [
+      { label: "Open admin portal", url: "https://lnkd.in/gazT2RBF", type: "live" },
+      { label: "Open mobile app", url: "https://lnkd.in/gZyh3HTg", type: "live" },
+      { label: "View repository", url: "https://github.com/kajalrajput92/CampusFix", type: "repository" },
+    ],
+  },
+  {
     id: "quantumnet-dr-screening",
     title: "QuantumNet DR Screening",
     image: "Quantum.png",

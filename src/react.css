@@ -11,6 +11,19 @@
 }
 .hero.section-shell .hero-copy h1 { max-width: none; }
 .hero.section-shell .hero-copy h1 > span { min-width: 0; overflow-wrap: anywhere; }
+.hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
+.hero-badges .hero-project-badge { margin-bottom: 0; }
+.availability-badge { display: inline-flex; min-height: 40px; align-items: center; gap: 8px; border: 1px solid rgba(147, 197, 253, 0.24); border-radius: 999px; background: rgba(147, 197, 253, 0.08); color: var(--text); padding: 8px 13px; font-size: 0.84rem; font-weight: 700; }
+.availability-badge strong { border-radius: 999px; background: rgba(147, 197, 253, 0.14); color: var(--blue); padding: 3px 8px; font-size: 0.76rem; }
+.availability-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.1); }
+
+.education-section { padding: 24px 0 58px; }
+.education-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.education-card { min-width: 0; padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.education-period { margin-bottom: 10px; color: var(--accent-start); font-size: 0.78rem; font-weight: 750; }
+.education-card h3 { color: var(--text); font-size: 1.04rem; line-height: 1.4; }
+.education-institution, .education-detail { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+.education-result { margin-top: 14px; color: var(--text); font-size: 0.88rem; font-weight: 700; }
 
 .hero-copy,
 .profile-panel {
@@ -217,10 +230,15 @@
 .project-modal-panel { position: relative; width: min(620px, 100%); max-height: min(82vh, 760px); overflow: auto; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--bg-raised); color: var(--text); padding: clamp(24px, 5vw, 38px); box-shadow: var(--shadow); animation: dialog-in 180ms ease-out both; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .project-modal-panel .project-category { margin: 0 50px 8px 0; color: var(--accent-start); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.1em; }
+.project-modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+.project-modal-gallery img { display: block; width: 100%; max-height: 230px; object-fit: cover; border: 1px solid var(--line-strong); border-radius: 12px; }
 .project-modal-panel h2 { margin-right: 36px; color: var(--text); font-size: clamp(1.5rem, 5vw, 2rem); letter-spacing: -0.04em; line-height: 1.2; }
 .dialog-description, .dialog-role { margin-top: 18px; color: var(--muted); }
 .project-modal-panel .tag-row { margin-top: 17px; }
 .project-modal-panel .tag-row span { border: 1px solid rgba(45, 212, 191, 0.16); border-radius: 999px; background: var(--accent-soft); color: var(--accent-start); padding: 5px 10px; font-size: 0.78rem; font-weight: 700; }
+.dialog-credentials { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); }
+.dialog-credentials h3 { margin: 0 0 8px; color: var(--text); font-size: 0.95rem; }
+.dialog-credentials p { margin: 5px 0 0; color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
 .dialog-role { color: var(--text); font-weight: 650; }
 .dialog-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .projects-section .featured-project .project-card-title { font-size: 1.2rem; }
@@ -271,6 +289,7 @@
   .skills-section .skills-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .education-grid { grid-template-columns: 1fr; }
   .hero::after { right: 0; width: min(45vw, 300px); }
   .site-header { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
   .mobile-menu-toggle { display: inline-grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 1.15rem; }
@@ -325,4 +344,144 @@
   .reveal, .reveal.is-visible { transform: none; opacity: 1; transition: none; }
   .typing-value::after, .focus-typewriter::after, .form-spinner { animation: none; }
   .skill-panel, .skill-chevron, .project-modal-panel, .project-filter-enter { transition: none; animation: none; }
+}
+
+/* Consistent, subtle interactions across the portfolio. */
+.site-header nav a,
+.theme-toggle,
+.brand span,
+.education-card,
+.focus-card,
+.skills-section .skill-group,
+.vaididea-strip,
+.contact-form,
+.contact-links a,
+.form-field input,
+.form-field textarea,
+.form-submit,
+.dialog-links a,
+.chip-row span,
+.projects-section .project-card,
+.project-preview > img {
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, color 180ms ease, filter 180ms ease;
+}
+
+.site-header nav a { position: relative; }
+.site-header nav a::after {
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  left: 10px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  content: "";
+  transition: transform 180ms ease;
+}
+.site-header nav a:hover::after,
+.site-header nav a.active::after { transform: scaleX(1); }
+.site-header nav a:hover { background: transparent; }
+.brand:hover span { transform: rotate(-5deg) translateY(-1px); box-shadow: var(--glow); }
+.theme-toggle:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+.hero-project-badge:focus-visible,
+.site-header nav a:focus-visible,
+.theme-toggle:focus-visible { outline-offset: 3px; }
+
+.profile-panel { transition: border-color 180ms ease, box-shadow 180ms ease; }
+.profile-panel img { transition: transform 240ms ease, filter 240ms ease; }
+.profile-panel:hover { border-color: var(--line-strong); box-shadow: var(--glow); }
+
+.education-card,
+.focus-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.education-card:hover,
+.focus-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--glow);
+}
+.education-result { transition: color 180ms ease; }
+.education-card:hover .education-result { color: var(--accent-start); }
+
+.skills-section .skill-group:hover,
+.skills-section .skill-group:focus-within { border-color: var(--line-strong); }
+.skills-section .skill-group:not(.is-open):hover { box-shadow: var(--glow); }
+.skill-toggle { transition: background-color 180ms ease; }
+.skill-toggle:hover { background: var(--accent-soft); }
+.skill-toggle:hover .skill-icon { border-color: var(--line-strong); transform: translateY(-1px); }
+.skill-icon { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.chip-row span:hover { border-color: var(--line-strong); background: var(--surface-strong); transform: translateY(-1px); }
+
+.vaididea-strip { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.vaididea-strip:hover { border-color: var(--line-strong); box-shadow: var(--glow); }
+.primary-btn span[aria-hidden="true"],
+.secondary-btn span[aria-hidden="true"],
+.project-details-link span[aria-hidden="true"] { display: inline-block; transition: transform 180ms ease; }
+.primary-btn:hover span[aria-hidden="true"],
+.secondary-btn:hover span[aria-hidden="true"] { transform: translate(2px, -1px); }
+
+.projects-section .project-card:hover .project-preview > img { transform: scale(1.035); }
+.projects-section .project-card:hover .project-details-link span[aria-hidden="true"] { transform: translateX(3px); }
+.projects-section .project-card:active { transform: translateY(-1px) scale(0.995); }
+.projects-section .project-card:focus-visible,
+.skill-toggle:focus-visible,
+.filter-btn:focus-visible,
+.contact-links a:focus-visible,
+.form-submit:focus-visible,
+.dialog-links a:focus-visible { outline-offset: 3px; }
+.filter-btn.active-filter { box-shadow: 0 5px 18px rgba(45, 212, 191, 0.16); }
+
+.contact-form { transition: border-color 180ms ease, box-shadow 180ms ease; }
+.contact-form:focus-within { border-color: var(--line-strong); box-shadow: var(--glow); }
+.contact-links a { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.contact-links a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.form-field input:hover,
+.form-field textarea:hover { border-color: var(--line-strong); }
+.form-field input:focus-visible,
+.form-field textarea:focus-visible { border-color: var(--accent-start); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.form-submit { transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease; }
+.form-submit:hover:not(:disabled) { transform: translateY(-2px); filter: saturate(1.08); }
+.form-submit:active:not(:disabled) { transform: translateY(0); }
+.dialog-links a:hover { transform: translateY(-2px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .education-card:hover,
+  .focus-card:hover { transform: translateY(-3px); }
+  .skills-section .skill-group:not(.is-open):hover { transform: translateY(-2px); }
+  .profile-panel:hover img { transform: translateY(-2px) scale(1.015); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a,
+  .site-header nav a::after,
+  .theme-toggle,
+  .brand span,
+  .profile-panel,
+  .profile-panel img,
+  .education-card,
+  .focus-card,
+  .skills-section .skill-group,
+  .skill-toggle,
+  .skill-icon,
+  .chip-row span,
+  .vaididea-strip,
+  .projects-section .project-card,
+  .project-preview > img,
+  .contact-form,
+  .contact-links a,
+  .form-field input,
+  .form-field textarea,
+  .form-submit,
+  .dialog-links a,
+  .primary-btn span[aria-hidden="true"],
+  .secondary-btn span[aria-hidden="true"],
+  .project-details-link span[aria-hidden="true"] { transition: none; }
+  .education-card:hover,
+  .focus-card:hover,
+  .skills-section .skill-group:not(.is-open):hover,
+  .contact-links a:hover,
+  .projects-section .project-card:hover { transform: none; }
 }
